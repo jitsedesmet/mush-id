@@ -13,6 +13,6 @@ fi
 if ! npm run --silent build >/dev/null 2>&1; then
     echo "pre-commit: build failed, re-running to show output:" >&2
     npm run build >&2
-    echo "pre-commit: commit aborted. Fix the build or use --no-verify." >&2
+    echo "pre-commit: commit aborted. Fix the errors above or use --no-verify." >&2
     exit 1
 fi
