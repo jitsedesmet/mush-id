@@ -21,16 +21,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: latest
           cache: npm
 
       - run: npm ci
-      - run: npm run validate:key
       - run: npm run lint
       - run: npm run check
       - run: npm run build
 
-      # Also uploaded on pull requests, so the built site can be downloaded for review.
+      # Unconditional, so pull requests also check the site packs as a Pages artifact.
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build

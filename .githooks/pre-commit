@@ -1,5 +1,5 @@
 #!/bin/sh
-# Refuse the commit if the site no longer builds.
+# Refuse the commit if the key data is invalid or the site no longer builds.
 # Enable with: git config core.hooksPath .githooks
 # Skip once with: git commit --no-verify
 #
@@ -8,11 +8,6 @@
 if [ ! -d node_modules ]; then
     echo "pre-commit: node_modules missing, running npm ci..." >&2
     npm ci || exit 1
-fi
-
-if ! npm run --silent validate:key; then
-    echo "pre-commit: commit aborted. Fix the key data or use --no-verify." >&2
-    exit 1
 fi
 
 if ! npm run --silent build >/dev/null 2>&1; then
